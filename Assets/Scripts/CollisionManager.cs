@@ -1,7 +1,9 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Runs after Velocity2D (default order 0) inside every physics step: first everything moves,
+// then overlaps are detected and resolved, so objects are never rendered inside obstacles.
+[DefaultExecutionOrder(100)]
 public class CollisionManager : MonoBehaviour
 {
     public static CollisionManager Instance => instance;
@@ -37,11 +39,15 @@ public class CollisionManager : MonoBehaviour
     private void FixedUpdate()
     {
         for (int i = 0; i < colliders.Count; i++)
+            colliders[i].BeginCollisionStep();
+
+        // j starts at i + 1 so every pair is tested exactly once per step
+        // (testing both (A,B) and (B,A) would resolve the same hit twice).
+        for (int i = 0; i < colliders.Count; i++)
         {
             var colliderA = colliders[i];
-            for (int j = 0; j < colliders.Count; j++)
+            for (int j = i + 1; j < colliders.Count; j++)
             {
-                if (i == j) continue;
                 var colliderB = colliders[j];
                 if (Overlaps(colliderA, colliderB))
                 {

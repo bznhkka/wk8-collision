@@ -1,7 +1,4 @@
-using System;
-using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Velocity2D : MonoBehaviour
 {
@@ -10,7 +7,7 @@ public class Velocity2D : MonoBehaviour
 
     private void FixedUpdate()
     {
-        transform.position += Time.deltaTime * new Vector3(Velocity.x, Velocity.y, 0f);
-        Velocity += Time.deltaTime * Acceleration;
+        transform.position += Time.fixedDeltaTime * new Vector3(Velocity.x, Velocity.y, 0f);
+        Velocity += Time.fixedDeltaTime * Acceleration;
     }
 }
