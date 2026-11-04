@@ -54,8 +54,8 @@ public class CollisionManager : MonoBehaviour
 
     bool Overlaps(AABBCollider a, AABBCollider b)
     {
-        return a.min.x <= b.max.x && b.min.x <= a.max.x &&
-               a.min.y <= b.max.y && b.min.y <= a.max.y;
+        return a.Min.x <= b.Max.x && b.Min.x <= a.Max.x &&
+               a.Min.y <= b.Max.y && b.Min.y <= a.Max.y;
     }
 
 }
