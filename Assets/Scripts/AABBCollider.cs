@@ -42,7 +42,7 @@ public class AABBCollider : MonoBehaviour
 
     private void OnValidate()
     {
-        if (transform.root.CompareTag("Player"))
+        if (GetComponent<PlayerTag>() != null)
         {
             if (inputAction == null)
                 Debug.LogError("Player game object lacks assigned input action asset");
@@ -53,7 +53,7 @@ public class AABBCollider : MonoBehaviour
 
     private void Awake()
     {
-        isPlayer = transform.root.CompareTag("Player");
+        isPlayer = GetComponent<PlayerTag>() != null;
         velocity = GetComponent<Velocity2D>();
 
         // Only the player reads input. (Looking this up on every collider would break obstacles.)
@@ -114,7 +114,7 @@ public class AABBCollider : MonoBehaviour
         // https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/transform/root
 
         // Game fail logic from player's perspective.
-        if (isPlayer && other.transform.CompareTag("Fail"))
+        if (isPlayer && other.GetComponent<FailTag>() != null)
         {
             GameManager.Instance.FailGame();
             return;
